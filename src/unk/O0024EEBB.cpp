@@ -2693,6 +2693,18 @@ ModuleData *CommandPointsUpgradeModuleData::friend_newModuleData(INI *ini)
 	return data;
 }
 // FUNCTION: BFME2 0x00254926 size=16 name=??0OathbreakersFadeAwayBehaviorModuleData@@QAE@XZ evidence=N:ledger tier=A
+OathbreakersFadeAwayBehaviorModuleData::OathbreakersFadeAwayBehaviorModuleData() :
+	m_fadeOutTime(1)
+{
+}
+
 // FUNCTION: BFME2 0x00254936 size=55 name=?friend_newModuleData@OathbreakersFadeAwayBehaviorModuleData@@SAPAVModuleData@@PAVINI@@@Z evidence=N:ledger tier=A
+ModuleData *OathbreakersFadeAwayBehaviorModuleData::friend_newModuleData(INI *ini)
+{
+	OathbreakersFadeAwayBehaviorModuleData *data = new OathbreakersFadeAwayBehaviorModuleData;
+	if (ini)
+		ini->initFromINIMultiProc(data, OathbreakersFadeAwayBehaviorModuleData::buildFieldParse);
+	return data;
+}
 // FUNCTION: BFME2 0x0025496D size=56 name=?friend_newModuleInstance@SpawnedModelConditionCreate@@SAPAVModule@@PAVThing@@PBVModuleData@@@Z evidence=N:ledger tier=A
 // FUNCTION: BFME2 0x002549C1 size=33 name=?buildFieldParse@TransitionDamageFXModuleData@@SAXAAVMultiIniFieldParse@@@Z evidence=N:ledger tier=A
