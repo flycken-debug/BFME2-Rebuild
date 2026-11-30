@@ -8,6 +8,7 @@
 // Hypothesis rules: hypothesis:K, hypothesis:cohesion
 #include "GameClient/W3DView.h"
 #include "GameClient/CameraMarker.h"
+#include "GameClient/CameraShakeSystem.h"
 #include <math.h>
 #include <float.h>
 #include "Common/GlobalData.h"
@@ -25,6 +26,7 @@
 #include "WWMath/FloatToLong.h"
 
 Int TheW3DFrameLengthInMsec = 0;	// .bss 0x00DE204C in this object (W3DDisplay::draw and setFrameRate also use it): the length of a logic frame in milliseconds
+extern CameraShakeSystemClass *CameraShakerSystem;	// the camera-shake system singleton this view feeds
 #define PI     3.14159265359f	// Zero Hour BaseType.h: a literal, so retail reads the shared __real constant
 static const Real DRAWABLE_OVERSCAN = 75.0f;	// 3D world coords of how much to overscan in the 3D screen region
 bool Rva00075725Check(int, int);	// 0x00075725 (W3DShaderManager.cpp: the map's spelling): whether the filter and the filter mode go together
@@ -612,6 +614,15 @@ void W3DView::cameraEnableRealZoomMode()
 }
 
 // FUNCTION: BFME2 0x000875F2 size=80 name=?Add_Camera_Shake@W3DView@@UAEXABVCoord3D@@MMM@Z evidence=X:retail PE exports class Coord3D: ??0Matrix4D@@QAE@ABVCoord3D@@@Z tier=A
+void W3DView::Add_Camera_Shake(const Coord3D &position, Real radius, Real duration, Real power)
+{
+	Vector3 vpos;
+	vpos.X = position.x;
+	vpos.Y = position.y;
+	vpos.Z = position.z;
+
+	CameraShakerSystem->Add_Camera_Shake(vpos, radius, duration, power);
+}
 
 // FUNCTION: BFME2 0x00087642 size=456 name=?rva00087642@W3DView@@UAEXXZ evidence=?:placeholder tier=A
 
